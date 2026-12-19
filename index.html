@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6fa">
+  <title>Spendly | Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">₹</span><span>Spendly</span></div>
+    <span class="top-label">Personal finance</span>
+  </header>
+  <main class="container">
+    <section class="intro">
+      <div><p class="eyebrow">YOUR DASHBOARD</p><h1>Expense overview</h1><p class="subtitle">Keep track of where your money goes.</p></div>
+      <button class="primary" id="addButton"><span aria-hidden="true">＋</span> Add expense</button>
+    </section>
+    <section class="stats" aria-label="Spending summary">
+      <article class="stat"><div class="stat-icon" aria-hidden="true">₹</div><div><p>Total spending</p><strong id="total">₹0</strong></div></article>
+      <article class="stat"><div class="stat-icon calendar-icon" aria-hidden="true">▦</div><div><p>This month</p><strong id="monthTotal">₹0</strong></div></article>
+      <article class="stat"><div class="stat-icon count-icon" aria-hidden="true">≡</div><div><p>Expenses logged</p><strong id="count">0</strong></div></article>
+    </section>
+    <section class="panel chart-panel" aria-labelledby="chartTitle">
+      <div><p class="eyebrow">BREAKDOWN</p><h2 id="chartTitle">Spending by category</h2><p class="muted">All-time spending distribution</p></div>
+      <div class="chart-content">
+        <div class="donut" id="donut" role="img" aria-label="No spending yet"><div class="donut-hole"><span>Categories</span><strong id="categoryCount">0</strong></div></div>
+        <div id="legend" class="legend"></div>
+      </div>
+    </section>
+    <section class="panel history" aria-labelledby="historyTitle">
+      <div class="history-heading"><div><p class="eyebrow">TRANSACTIONS</p><h2 id="historyTitle">Expense history</h2></div>
+        <button class="secondary" id="exportButton">↓ Export CSV</button>
+      </div>
+      <div class="filters">
+        <label>Search title<input id="search" type="search" placeholder="Search expenses"></label>
+        <label>Month<input id="monthFilter" type="month"></label>
+        <label>Category<select id="categoryFilter"><option value="">All categories</option></select></label>
+        <button class="text-button" id="clearFilters">Clear filters</button>
+      </div>
+      <div id="expenseList"></div>
+    </section>
+    <footer>Stored privately in this browser.</footer>
+  </main>
+  <dialog id="expenseDialog">
+    <form id="expenseForm">
+      <div class="dialog-heading"><h2 id="dialogTitle">Add expense</h2><button type="button" class="close" id="closeDialog" aria-label="Close">×</button></div>
+      <label>Title<input id="title" maxlength="100" required placeholder="e.g. Lunch"></label>
+      <label>Amount (₹)<input id="amount" type="number" min="0" max="999999999" step="0.01" required placeholder="0.00"></label>
+      <label>Category<select id="category" required></select></label>
+      <label>Date<input id="date" type="date" required></label>
+      <p id="formError" class="error" role="alert"></p>
+      <div class="dialog-actions"><button type="button" class="secondary" id="cancelButton">Cancel</button><button type="submit" class="primary" id="saveButton">Save expense</button></div>
+    </form>
+  </dialog>
+  <p id="notice" class="notice" role="status" aria-live="polite"></p>
+</body>
+</html>
